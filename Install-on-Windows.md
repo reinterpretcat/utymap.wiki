@@ -1,7 +1,7 @@
 Visual Studio 2013 is proven for usage on development environment.
 
 <h5>1. Download and build/install dependencies. </h5>
-See dependencies list above.
+See dependencies list in README file.
 <h5>2. Make sure that Cmake can find dependencies. </h5>
 You can register dependencies in your PATH variable or update main CMakeLists.txt, e.g.:
 
