@@ -1,4 +1,3 @@
-<h3>Linux</h3>
 Library is tested with gcc-4.9 and clang-3.7. If you have some issues, you may check .travis.yml file for details.
 <h5> 1. Install dependencies:</h5>
 
