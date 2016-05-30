@@ -29,7 +29,7 @@ Planned as free unity asset which includes platform specific dlls and demo scene
     * textured glob with more details
 
 ### Documentation
-* No plans to create comprehensive documentation. 
+* No plans to create comprehensive documentation
 * Record couple of videos with usage demonstration
 * Public announcement in specific places (TBD: YCombinator, Unity/OSM forums) 
 
@@ -42,7 +42,7 @@ Planned as free unity asset which includes platform specific dlls and demo scene
 This issues are planned to be fixed in next release (aprox. 2.0).
 * Editor: adding/editing/removing elements. Simple editor which supports element adding is already implemented mainly for testing purpose. More features are planned for next version (approx. 2.x)
 * Texturing. So far, core library does not know about uv mapping: it is done on Unity scripting side. Should be moved to core logic. Version: TBD
-* Mesh modification. ASM project demonstrates that it is possible, but requires some efforts. Decided to postpone approx. to 3.0 version .
+* Mesh modification. ASM project demonstrates that it is possible, but requires some efforts. Decided to postpone approx. to 3.0 version.
 
 ### ETA
 August, 2016
