@@ -47,6 +47,6 @@ This issues are planned to be fixed in next release (aprox. 2.0).
 ### ETA
 August, 2016
 
-## Current progress
+### Current progress
 
 See [MVP_1.0](https://github.com/reinterpretcat/utymap/milestones/)
