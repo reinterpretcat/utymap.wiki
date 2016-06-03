@@ -49,4 +49,4 @@ August, 2016
 
 ### Current progress
 
-See [MVP_1.0](https://github.com/reinterpretcat/utymap/milestones/)
+See [MVP](https://github.com/reinterpretcat/utymap/milestones/)
