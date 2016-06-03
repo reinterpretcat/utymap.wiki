@@ -1,10 +1,9 @@
-This version is considered as first public version, mainly just show case and only for Unity3d Editor as target platform.
+This version is considered as first public beta, mainly just show case which is working in Unity3d Editor set as target platform.
 
 ### Features
 
 1. Detailed zoom level (zoom is 16) using OpenStreetMap data:
-
-    * Basis 3D buildings
+    * Basics 3D buildings
     * Trees and Forests
     * Roads with offseting
     * Colored regions (parks, beaches, parking, etc)
