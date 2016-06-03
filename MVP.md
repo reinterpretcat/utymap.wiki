@@ -1,4 +1,4 @@
-## Version 1.0
+## MVP 1.0
 
 This version is considered as first public version, mainly just show case and only for Unity3d Editor as target platform.
 
@@ -17,7 +17,7 @@ This version is considered as first public version, mainly just show case and on
     * Lakes
     * Countries
 
-### Release type
+### Artifacts
 
 Planned as free unity asset which includes platform specific dlls and demo scenes:
 * UtyMapLib: native library
