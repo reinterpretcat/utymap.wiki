@@ -6,19 +6,19 @@ See dependencies list in README file.
 You can register dependencies in your PATH variable or update main CMakeLists.txt, e.g.:
 
 ```
-set(BOOST_ROOT c:/_libs/boost_1_55_0)
+set(BOOST_ROOT c:/_libs/boost_1_59_0)
 set(BOOST_DIR ${BOOST_ROOT})
 set(BOOST_LIBRARYDIR ${BOOST_ROOT}/stage/lib)
-set(Boost_UNIT_TEST_FRAMEWORK_LIBRARY_DEBUG ${BOOST_LIBRARYDIR}/libboost_unit_test_framework-mgw46-mt-d-1_55.a)
-set(Boost_USE_STATIC_LIBS TRUE)
 
-set(PROTOBUF_ROOT  c:/_libs/protobuf-2.6.1)
-set(PROTOBUF_INCLUDE_DIR $(PROTOBUF_ROOT)/src)
-set(PROTOBUF_LIBRARY $(PROTOBUF_ROOT)/vsprojects/Debug/libprotobuf.lib)
-set(PROTOBUF_PROTOC_EXECUTABLE $(PROTOBUF_ROOT)/vsprojects/Debug/protoc.exe)
+set(Boost_USE_STATIC_LIBSTRUE)
+
+set(PROTOBUF_INCLUDE_DIR c:/_libs/protobuf-2.6.1/src)
+set(PROTOBUF_LIBRARY c:/_libs/protobuf-2.6.1/vsprojects/x64/Debug/libprotobuf.lib)
+set(PROTOBUF_PROTOC_EXECUTABLE c:/_libs/protobuf-2.6.1/vsprojects/x64/Debug/protoc.exe)
 
 set(ZLIB_INCLUDE_DIR c:/_libs/zlib-1.2.8)
-set(ZLIB_LIBRARY $(ZLIB_INCLUDE_DIR)/zlibd.lib)
+set(ZLIB_LIBRARY c:/_libs/zlib-1.2.8/build/Debug/zlibd.lib)
+
 ```
 
 <h5>3. Create Visual Studio project by make:</h5>
