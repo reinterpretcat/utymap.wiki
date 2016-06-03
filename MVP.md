@@ -1,5 +1,3 @@
-## MVP 1.0
-
 This version is considered as first public version, mainly just show case and only for Unity3d Editor as target platform.
 
 ### Features
