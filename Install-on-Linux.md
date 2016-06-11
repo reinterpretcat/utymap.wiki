@@ -33,5 +33,12 @@ cp shared/libUtyMapLib.so ../../unity/Assets/Plugins/libUtyMapLib.so
 
 ```
 
-<h5>4. Import Unity3d project from unity folder using Unity Editor. </h5>
+<h5>4. Build and copy Unity library to Plugins folder: </h5>
+
+``` bash
+xbuild /p:Configuration=Release /p:DefineConstants="UNITY_EDITOR" UtyMap.Unity.sln
+cp UtyMap.Unity/bin/Release/UtyMap.Unity.dll ../../unity/Assets/Plugins/
+```
+
+<h5>5. Import Unity3d project from demo folder using Unity Editor. </h5>
 Ensure that zlib is accessible by Unity3D.
