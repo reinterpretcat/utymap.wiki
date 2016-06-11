@@ -37,5 +37,5 @@ This file is build artefact in build/shared directory and should be copied into 
 
 <h5>6. Build UtyMap.Unity solution and copy output dll to Plugins folder. </h5>
 
-<h5>6. Import Unity3d example project from demo folder. </h5>
+<h5>7. Import Unity3d example project from demo folder. </h5>
 Launch Unity Editor and open unity folder as existing project.
