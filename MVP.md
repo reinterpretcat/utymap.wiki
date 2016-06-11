@@ -42,7 +42,7 @@ This issues are planned to be fixed in next release (aprox. 2.0).
 * Mesh modification. ASM project demonstrates that it is possible, but requires some efforts. Decided to postpone approx. to 3.0 version.
 
 ### ETA
-August, 2016
+September, 2016
 
 ### Current progress
 
