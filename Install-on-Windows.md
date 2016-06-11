@@ -35,5 +35,7 @@ cd build
 
 This file is build artefact in build/shared directory and should be copied into unity/Assets/Plugins directory. Ensure that zlib.dll (or zlibd.dll) is also there or in your PATH variable.
 
-<h5>6. Import Unity3d example project. </h5>
+<h5>6. Build UtyMap.Unity solution and copy output dll to Plugins folder. </h5>
+
+<h5>6. Import Unity3d example project from demo folder. </h5>
 Launch Unity Editor and open unity folder as existing project.
