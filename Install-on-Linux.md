@@ -29,7 +29,7 @@ make
 <h5>3. Copy core library into Unity3d plugin folder: </h5>
 
 ``` bash
-cp shared/libUtyMapLib.so ../../unity/Assets/Plugins/libUtyMapLib.so
+cp shared/libUtyMapLib.so ../../unity/Assets/Plugins/libUtyMap.Shared.so
 
 ```
 
