@@ -31,7 +31,7 @@ cd build
 ```
 <h5>4. Open created solution and build all projects.</h5>
 
-<h5>5. Copy UtyMapLib.dll </h5>
+<h5>5. Copy UtyMap.Shared.dll </h5>
 
 This file is build artefact in build/shared directory and should be copied into unity/Assets/Plugins directory. Ensure that zlib.dll (or zlibd.dll) is also there or in your PATH variable.
 
