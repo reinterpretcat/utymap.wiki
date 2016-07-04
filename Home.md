@@ -1,8 +1,11 @@
 ## Home
 Utymap is a library for building real city environment in 2D/3D dynamically using various map data sources, e.g. OpenStreetMap, Natural Earth.
 
-## Milestones
-* [MVP] (https://github.com/reinterpretcat/utymap/wiki/MVP)
+## Documentation
+Some information about implementation can be found on [Documentation page] (https://github.com/reinterpretcat/utymap/wiki/Docs).
+
+## How to
+Some answers to expected questions can be found on [How To page] (https://github.com/reinterpretcat/utymap/wiki/How-To).
 
 ## Install
 Core library has some dependencies. The following versions are used in development environment:
@@ -14,3 +17,6 @@ Core library has some dependencies. The following versions are used in developme
 OS specific instructions can be found here:
 * [Linux](https://github.com/reinterpretcat/utymap/wiki/Install-on-Linux)
 * [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-windows)
+
+## Milestones
+* [MVP] (https://github.com/reinterpretcat/utymap/wiki/MVP)
