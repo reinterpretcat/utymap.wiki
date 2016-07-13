@@ -1,6 +1,6 @@
 ### Build your app using Unity3D
 The simplest way is to explore demo app. It consists of three parts:
-* platform dependend native library (UtyMap.Core). You need to compile it for each platform.
+* platform depended native library (UtyMap.Core). You need to compile it for each platform.
 * unity specific managed library (UtyMap.Unity). You may need to rebuild it with different platform specific compilation symbols if you plan to use it outside UnityEditor.
 * Demo app scripts which demonstrates the simplest use cases. 
 
@@ -22,6 +22,12 @@ By default, Place of Interest data is rendered as textured cube by demo app. If 
 
 ### Render non-flat terrain using elevation data
 This is undocumented feature so far.
+
+### I want to change zoom level dynamically from Globe to Ground level
+This can be implemented as part of demo application, but it is out of scope so far.
+
+### My app is crashing all the time at specific location
+This can be an issue inside core library. In such case, you can report exact location in glitter chat.
 
 ###  Get support
 You may ask me using [gitter chat] (https://gitter.im/reinterpretcat/utymap). 
