@@ -1,4 +1,4 @@
-UtyMap is procedural generation library for building real city environment dynamically using various data sources (mostly, OpenStreetMap and Natural Earth). It includes:
+UtyMap is procedural generation library for building real city environment dynamically using various data sources (so far  OpenStreetMap and Natural Earth). It includes:
 * rendering of different models (e.g. buildings, roads, parks, rivers, POI, etc.) using map data for given location on the fly by terrain tiling approach and different zoom levels
 * easy customization of rendered models using mapcss file
 * non-flat terrain with Data Elevation Model (SRTM) files
