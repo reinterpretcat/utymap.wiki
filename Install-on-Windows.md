@@ -10,7 +10,7 @@ set(BOOST_ROOT c:/_libs/boost_1_59_0)
 set(BOOST_DIR ${BOOST_ROOT})
 set(BOOST_LIBRARYDIR ${BOOST_ROOT}/stage/lib)
 
-set(Boost_USE_STATIC_LIBSTRUE)
+set(Boost_USE_STATIC_LIBS ON)
 
 set(PROTOBUF_INCLUDE_DIR c:/_libs/protobuf-2.6.1/src)
 set(PROTOBUF_LIBRARY c:/_libs/protobuf-2.6.1/vsprojects/x64/Debug/libprotobuf.lib)
