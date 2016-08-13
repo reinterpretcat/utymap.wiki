@@ -1,4 +1,4 @@
-This version is considered as first public beta, mainly just show case which is working in Unity3d Editor set as target platform.
+This version is considered as first public beta, mainly just show case which is working in Unity3d Editor set as target platform [**update**: include Android?].
 
 ### Features
 
@@ -23,7 +23,7 @@ Planned as free unity asset which includes platform specific dlls and demo scene
 * Demo scenes in 3D:
     * with detailed zoom level for predefined regions (TBD)
     * textured globe with less details
-    * textured glob with more details
+    * textured glob with more details [**update**: exclude?]
 
 ### Documentation
 * No plans to create comprehensive documentation
