@@ -6,6 +6,7 @@ In general, data model consists of the following primitives:
 * Area - closed polygon specified by three or more points. Widely used for simple buildings, terrain regions (green zones, water, etc)
 * Relation - union of nodes, ways, areas or relations. Used for specifying complex shaped buildings, terrain regions
 , etc.
+
 Each primitive has unique ID and set of tags. Tags define actual data represented by element. 
 Based on their location, all elements are grouped inside one or more quadkey. Each quadkey is defined by zoom (level of details), x, y (coordinates). UtyMap uses [Bing Maps](https://msdn.microsoft.com/en-us/library/bb259689.aspx) quadkey schema.
 
@@ -14,9 +15,10 @@ UtyMap can load data from the following formats:
 * osm pbf
 * osm xml
 * shape
+
 During loading, data is converted into internal format which supports simple geo spatial requests. There are two types of data storage:
-in-memory - stores all data in memory; all changes are discarded after application is unloaded. This type is useful for storing all changes applied to map data temporary (e.g. adding or removing new buildings).
-persistent - stores data on disc. This type is used for importing large regions once as this operation may take a lot of time.
+* in-memory - stores all data in memory; all changes are discarded after application is unloaded. This type is useful for storing all changes applied to map data temporary (e.g. adding or removing new buildings).
+* persistent - stores data on disc. This type is used for importing large regions once as this operation may take a lot of time.
 
 ### Data processing
 [MapCss](http://wiki.openstreetmap.org/wiki/MapCSS/0.2) is used for specifying which elements should be rendered, when and how. UtyMap does not follow current OSM's MapCss format in all details. Instead, it adapts the format by introducing new declarations, e.g.:
