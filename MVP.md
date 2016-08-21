@@ -27,6 +27,7 @@ Planned as free unity asset which includes platform specific dlls:
 * UtyMap.Depend: DI container
 * UtyRx: Reactive extensions 
 * Unity infrastructure scripts/resources for demo scenes
+
 Also it should contain three demo scenes as described above. 
 Android build (apk file) should be released and available for download.
 
