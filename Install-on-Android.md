@@ -1,0 +1,24 @@
+This page roughly describes one of the possible ways to create an Android build for armeabi-v7a architecture using demo scenes. 
+* Optional: if you're struggling with compiling protobuf/zlib for armeabi-v7a, you can try to comment out functionality which requires these dependencies: osm pbf import. 
+**TODO add patch here**
+* Install Android NDK and Android Studio 2.2+ which has gradle plugin with NDK support   
+* Create new Android Studio project which has "Include C++ support" options set.    
+* Ensure that build.gradle has:    
+```
+android { 
+     //... 
+     defaultConfig { 
+         //... 
+         externalNativeBuild { 
+              cmake { 
+                 cppFlags "-std=c++11 -fexceptions -frtti -Wl -s" 
+             }   
+         }
+         ndk { 
+             abiFilters "armeabi-v7a" 
+         }
+     }
+     //... 
+} 
+```
+* Specify path to root CMakeLists.txt in build.gradle
