@@ -1,14 +1,19 @@
-This version is considered as first public beta, mainly just show case which is working in Unity3d Editor set as target platform [**update**: include Android?].
+This version is considered as first public beta, mainly just show case which is working in Unity3d Editor and Android as target platforms.
 
 ### Features
 
-1. Detailed zoom level (zoom is 16) using OpenStreetMap data:
+1. Detailed zoom level (zoom = 16) using OpenStreetMap data:
     * Basics 3D buildings
     * Trees and Forests
     * Roads with offseting
     * Colored regions (parks, beaches, parking, etc)
 
-2. Globe zoom level (low level and more precise level) with NaturalEarth data:
+2. Bird Eye zoom level (zoom = 14) using OpenStreetMap data:
+   * Drive roads
+   * Green zones
+   * Water
+
+2. Globe zoom level (zoom = 1) using NaturalEarth data:
     * Oceans
     * Rivers
     * Lakes
@@ -16,14 +21,14 @@ This version is considered as first public beta, mainly just show case which is 
 
 ### Artifacts
 
-Planned as free unity asset which includes platform specific dlls and demo scenes:
-* UtyMapLib: native library
-* UtyMapLib.Unity: Mono/.NET library
-* Unity infrastructure scripts/resources
-* Demo scenes in 3D:
-    * with detailed zoom level for predefined regions (TBD)
-    * textured globe with less details
-    * textured glob with more details [**update**: exclude?]
+Planned as free unity asset which includes platform specific dlls:
+* UtyMap.Shared: native library
+* UtyMap.Unity: Mono/.NET library
+* UtyMap.Depend: DI container
+* UtyRx: Reactive extensions 
+* Unity infrastructure scripts/resources for demo scenes
+Also it should contain three demo scenes as described above. 
+Android build (apk file) should be released and available for download.
 
 ### Documentation
 * No plans to create comprehensive documentation
