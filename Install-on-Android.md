@@ -22,3 +22,6 @@ android {
 } 
 ```
 * Specify path to root CMakeLists.txt in build.gradle
+* Once library is built, put it into Assets/Plugins/Android/libs/armeabi-v7a/. More details can be found here: https://docs.unity3d.com/Manual/PluginsForAndroid.html
+* **TODO**: describe unity specific settings (e.g. external storage permissions, DemoPathResolver)
+* **TODO**: describe where to put mapdata/mapcss data (sdcard instead of Assets/Resources)
