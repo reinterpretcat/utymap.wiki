@@ -21,7 +21,8 @@ Core library has some dependencies. The following versions are used in developme
 
 OS specific instructions can be found here:
 * [Linux](https://github.com/reinterpretcat/utymap/wiki/Install-on-Linux)
-* [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-windows)
+* [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-Windows)
+* [Android](https://github.com/reinterpretcat/utymap/wiki/Install-on-Android)
 
 ## Milestones
 * [MVP] (https://github.com/reinterpretcat/utymap/wiki/MVP)
