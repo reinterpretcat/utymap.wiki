@@ -121,5 +121,5 @@ android {
 * Once library is built, put it into Assets/Plugins/Android/libs/armeabi-v7a/. More details can be found here: https://docs.unity3d.com/Manual/PluginsForAndroid.html
 * Compile UtyMap.Unity with UNITY_ANDROID symbols
 * **TODO**: investigate whether UtyRx and UtyDepend should be compiled with UNITY_ANDROID
-* **TODO**: describe unity specific settings (e.g. external storage permissions, DemoPathResolver)
+* **TODO**: describe unity specific settings (Player Settings -> Configuration; Write Access = SDCard, Device Filter = ARMv7, DemoPathResolver)
 * **TODO**: describe where to put mapdata/mapcss data (sdcard instead of Assets/Resources)
