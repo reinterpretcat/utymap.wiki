@@ -1,4 +1,4 @@
-This page roughly describes one of the possible ways to create an Android build for armeabi-v7a architecture using demo scenes. 
+This page roughly describes one of the possible ways to create an Android build for armeabi-v7a architecture. 
 * Optional: if you're struggling with compiling protobuf/zlib for armeabi-v7a, you can try to comment out or remove functionality which requires these dependencies: osm pbf import: 
 ```` Diff
 diff --git a/core/CMakeLists.txt b/core/CMakeLists.txt
