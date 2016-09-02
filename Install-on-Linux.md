@@ -1,4 +1,4 @@
-Library is tested with gcc-4.9 and clang-3.7. If you have some issues, you may check .travis.yml file for details.
+Library is tested with gcc-4.9 and clang-3.7 on Ubuntu 16.04/12.04. If you have some issues, you may check .travis.yml file for details.
 <h5> 1. Install dependencies:</h5>
 
 ``` bash
