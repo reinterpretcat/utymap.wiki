@@ -1,14 +1,13 @@
 ### Data model
 Elements (Node, Way, Area, Relation) are basic components of UtyMap's conceptual data model which is inspired by OpenStreetMap (see [osm docs](http://wiki.openstreetmap.org/wiki/Elements))
 In general, data model consists of the following primitives:
-* Node - point specified by latitude and longitude. Used to define some POI (Place Of Interest) on map.
-* Way - open polyline specified by two or more points. Common usage is for roads.
-* Area - closed polygon specified by three or more points. Widely used for simple buildings, terrain regions (green zones, water, etc)
-* Relation - union of nodes, ways, areas or relations. Used for specifying complex shaped buildings, terrain regions
-, etc.
+* **Node** - point specified by latitude and longitude. Used to define some POI (Place Of Interest) on map.
+* **Way** - open polyline specified by two or more points. Common usage is roads.
+* **Area** - closed polygon specified by three or more points. Widely used for simple buildings, terrain regions (green zones, water, etc.)
+* **Relation** - union of nodes, ways, areas or relations. Used for specifying complex shaped buildings, terrain regions, etc.
 
-Each primitive has unique ID and set of tags. Tags define actual data represented by element. 
-Based on their location, all elements are grouped inside one or more quadkey. Each quadkey is defined by zoom (level of details), x, y (coordinates). UtyMap uses [Bing Maps](https://msdn.microsoft.com/en-us/library/bb259689.aspx) quadkey schema.
+Each primitive has unique ID and set of tags. Tags define actual object represented by element data. 
+Based on their location, all elements are grouped inside one or more **quadkey**. Each quadkey is defined by zoom (level of details), x, y (longitude and latitude). UtyMap uses [Bing Maps](https://msdn.microsoft.com/en-us/library/bb259689.aspx) quadkey schema.
 
 ### Data storage
 UtyMap can load data from the following formats:
@@ -17,27 +16,27 @@ UtyMap can load data from the following formats:
 * shape
 
 During loading, data is converted into internal format which supports simple geo spatial requests. There are two types of data storage:
-* in-memory - stores all data in memory; all changes are discarded after application is unloaded. This type is useful for storing all changes applied to map data temporary (e.g. adding or removing new buildings).
-* persistent - stores data on disc. This type is used for importing large regions once as this operation may take a lot of time.
+* **in-memory** - stores all data in memory and all changes are discarded after application is unloaded. This type is useful for storing all changes applied to map data temporary (e.g. adding or removing new buildings).
+* **persistent** - stores data on disc in UtyMap's own format. This type is used for importing large regions once as import operation may take a lot of time and consumes RAM. Hint: you can import region on one device and copy to another.
 
 ### Data processing
-[MapCss](http://wiki.openstreetmap.org/wiki/MapCSS/0.2) is used for specifying which elements should be rendered, when and how. UtyMap does not follow current OSM's MapCss format in all details. Instead, it adapts the format by introducing new declarations, e.g.:
+[MapCss](http://wiki.openstreetmap.org/wiki/MapCSS/0.2) is used for specifying which elements should be rendered, when and how. Please note, UtyMap does not follow current OSM's MapCss format in all details. Instead, it adapts the format by introducing new declarations, e.g.:
 
-* builders - comma separated list of builder names. Builder is essential concept in UtyMap implemented inside native library. In general, builder is responsible for building mesh using map data. By default, UtyMap provides various builders which build world in 3D and Globe view. However, application is not limited by built-in builders, it is possible to use custom one.
-* color - color represented by gradient string. 
+* **builders** - comma separated list of builder names. Builder is essential concept in UtyMap implemented inside native library. In general, builder is responsible for building mesh using raw map data (see data model section). By default, UtyMap provides various builders which can build world on different zoom levels (e.g. street, "bird eye", globe). However, application is not limited by built-in builders, it is possible to use custom one.
+* **color** - color represented by gradient string. 
 
-When UtyMap processes element, it goes through all MapCss rules in the order they are defined (similar to CSS). So, definition order is important. Then, it looks for builder declaration and invokes corresponding builder. 
+When UtyMap processes element, it goes through all MapCss rules in the order they are defined (similar to CSS). So, definition order is important as the same declarations are overridden. Then, it looks for builder declaration and invokes corresponding builder. 
 
 ### Terrain mesh
-One of the most interesting (and complex) builders is terrain. It is responsible for building terrain mesh and has concept of layers: group of elements which are processed together and do not overlap with others. For example, roads and water are two separate layers where roads are always clipped by water polygon. This is achieved by introducing layer priority declaration: 
+One of the most interesting (and complex) builders is **TerraBuilder**. It is responsible for building terrain mesh and has concept of layers: group of elements which are processed together and do not overlap with others. For example, roads and water are two separate layers where roads are always clipped by water polygon. This is achieved by introducing layer priority declaration: 
 
 `
     layer-priority: water,drive,pedestrian;
 `
 
-By default, all terrain elements are part of one terrain mesh. However, you can render element as separate mesh if you specify mesh-name declaration. This might be useful if you want to interact with given region using specific logic (e.g. add collider for road mesh to simplify car AI). 
+By default, all terrain objects like roads, parks, etc. are part of one terrain mesh. However, you can render each object as separate mesh if you specify **mesh-name** declaration. This might be useful if you want to interact with given region using specific logic (e.g. add collider for road mesh to simplify car AI logic). 
 
-Terrain is always rendered as square and element's bounds will be clipped if they are outside quadkey bounding box. To avoid storing extra points, there is specific clip declaration available. If it specified, element geometry will be clipped during data import procedure.
+Terrain is always rendered as square and element's bounds will be clipped if they are outside quadkey bounding box. To avoid storing extra points, there is specific **clip** declaration available. If it specified, element geometry will be clipped during data import procedure.
 
-By default, terrain builder uses flat elevation provider which always returns the same height for the all geo coordinates. However, there is SRTM elevation provider available which can read elevation data from SRTM files. It is not enabled by default due to the issue with buildings. 
+By default, terrain builder uses flat elevation provider which always returns the same height for the all geocoordinates. Additionally, there is SRTM elevation provider available which can read elevation data from SRTM files. It is not enabled by default due to the issue with buildings (see #20). 
  
