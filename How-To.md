@@ -1,5 +1,5 @@
 ### Build your app using Unity3D
-The simplest way is to explore demo app. It consists of three parts:
+The simplest way is to explore demo app. It consists of the following parts:
 * platform depended native library (**UtyMap.Shared**). You need to compile it for each platform.
 * unity specific managed library (**UtyMap.Unity**). You may need to rebuild it with different platform specific compilation symbols if you plan to use it outside UnityEditor.
 * Some additional libraries used by UtyMap.Unity (UtyRx, UtyDepend). Just copy them to Plugin directory.
