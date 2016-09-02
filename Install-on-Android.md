@@ -97,6 +97,7 @@ index e0a3409..d7f1b3f 100644
  
  void utymap::index::GeoStore::registerStore(const std::string& storeKey, const std::shared_ptr<ElementStore>& store)                   
 ```
+* You don't need to compile boost, if you applied patch above: the rest of functionality uses header-only parts of boost (e.g. spirit, lexical_cast)
 * Install Android NDK and Android Studio 2.2+ which has gradle plugin with NDK support   
 * Create new Android Studio project which has "Include C++ support" options set.    
 * Ensure that build.gradle has:    
