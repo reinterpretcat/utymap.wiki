@@ -124,3 +124,4 @@ android {
 * **TODO**: investigate whether UtyRx and UtyDepend should be compiled with UNITY_ANDROID
 * **TODO**: describe unity specific settings (Player Settings -> Configuration; Write Access = SDCard, Device Filter = ARMv7, DemoPathResolver)
 * **TODO**: describe where to put mapdata/mapcss data (sdcard instead of Assets/Resources)
+* **NOTE** Do not forget to remove unused files in StreamingAssets folder as they are embedded to apk.
