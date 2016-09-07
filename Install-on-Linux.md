@@ -36,7 +36,7 @@ cp shared/libUtyMapLib.so ../../unity/Assets/Plugins/libUtyMap.Shared.so
 <h5>4. Build and copy Unity library to Plugins folder: </h5>
 
 ``` bash
-xbuild /p:Configuration=Release /p:DefineConstants="UNITY_EDITOR" UtyMap.Unity.sln
+xbuild /p:Configuration=Release UtyMap.Unity.sln
 cp UtyMap.Unity/bin/Release/UtyMap.Unity.dll ../../unity/Assets/Plugins/
 ```
 
