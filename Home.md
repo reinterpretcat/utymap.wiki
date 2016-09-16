@@ -13,6 +13,11 @@ Some information about implementation can be found on [Documentation page] (http
 Some answers to expected questions can be found on [How To page] (https://github.com/reinterpretcat/utymap/wiki/How-To).
 
 ## Install
+
+### Install from release
+Download source code and archive with binaries from [the latest release](https://github.com/reinterpretcat/utymap/releases), extract source code and copy content of Plugins.zip to _unity/demo/Assets/Plugins_.
+
+### Build from sources
 Core library has some dependencies. The following versions are used in development environment:
 * <b>CMake 3.1 or higher.  </b> Some specific flags (CMAKE_CXX_STANDARD, POSITION_INDEPENDENT_CODE) are used. 
 * <b>Boost 1.55 or higher. </b> Boost is used only for parsing mapcss, xml deserialization and unit testing.
