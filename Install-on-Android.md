@@ -108,7 +108,7 @@ android {
          //... 
          externalNativeBuild { 
               cmake { 
-                 cppFlags "-std=c++11 -fexceptions -frtti -Wl -s" 
+                 cppFlags "-std=c++11 -fexceptions -frtti -O2 -s -DNDEBUG"
              }   
          }
          ndk { 
