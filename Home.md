@@ -29,5 +29,5 @@ OS specific instructions can be found here:
 * [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-Windows)
 * [Android](https://github.com/reinterpretcat/utymap/wiki/Install-on-Android)
 
-## Milestones
+## Releases
 * [MVP] (https://github.com/reinterpretcat/utymap/wiki/MVP)
