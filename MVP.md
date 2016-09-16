@@ -1,6 +1,7 @@
 This version is considered as first public beta, mainly just show case which is working in Unity3d Editor and Android as target platforms.
 
-[Milestone](https://github.com/reinterpretcat/utymap/milestone/1)
+[Milestone info](https://github.com/reinterpretcat/utymap/milestone/1)
+
 [Release page](https://github.com/reinterpretcat/utymap/releases/tag/ver1.0)
 
 ### Features
