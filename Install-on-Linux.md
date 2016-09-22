@@ -41,4 +41,4 @@ cp UtyMap.Unity/bin/Release/UtyMap.Unity.dll ../../unity/Assets/Plugins/
 ```
 
 <h5>5. Import Unity3d project from demo folder using Unity Editor. </h5>
-Ensure that zlib is accessible by Unity3D.
+If you linked dependencies (protobuf/zlib) dynamically ensure that they are accessible by Unity3D.
