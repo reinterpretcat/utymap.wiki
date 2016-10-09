@@ -33,7 +33,7 @@ cp shared/libUtyMap.Shared.so ../../unity/Assets/Plugins/libUtyMap.Shared.so
 
 ```
 
-<h5>4. Build and copy Unity library to Plugins folder: </h5>
+<h5>4. Build and copy Unity library to demo's Plugins folder: </h5>
 
 ``` bash
 xbuild /p:Configuration=Release UtyMap.Unity.sln
