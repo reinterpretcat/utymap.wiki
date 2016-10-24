@@ -28,6 +28,3 @@ OS specific instructions can be found here:
 * [Linux](https://github.com/reinterpretcat/utymap/wiki/Install-on-Linux)
 * [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-Windows)
 * [Android](https://github.com/reinterpretcat/utymap/wiki/Install-on-Android)
-
-## Releases
-* [MVP] (https://github.com/reinterpretcat/utymap/wiki/MVP)
