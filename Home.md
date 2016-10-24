@@ -25,6 +25,8 @@ Core library has some dependencies. The following versions are used in developme
 * <b>Protobuf library and compiler 2.6.1 or other compatible. </b> Protobuf is used for parsing osm pbf files.
 * <b>zlib 1.2.8 or other compatible. </b> Used for osm pbf files decompression.
 
+UtyMap.Unity has <b>dependency</b> on Unity3D specific dlls which can lead to some compiler errors if you have different Unity3D version. In this case, replace _UnityEditor.dll_ and _UnityEngine.dll_ in /unity/library/packages with appropriate versions of these dlls.
+
 OS specific instructions can be found here:
 * [Linux](https://github.com/reinterpretcat/utymap/wiki/Install-on-Linux)
 * [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-Windows)
