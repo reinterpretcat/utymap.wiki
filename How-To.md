@@ -13,7 +13,7 @@ Native library has no dependency on Unity3D. You can use it inside other game en
 ###  Load map data for your region
 UtyMap demo app supports dynamic map data loading and it is used by default if there is no map data. However, this mode is quite slow and is not recommended:
 * it requires internet connection
-* it loads data from OpenStreetMap server which is slow
+* it loads data from OpenStreetMap server which is slow (Mapzen server is used only for city level)
 * OSM server returns sometimes "truncated" geometry (non-completed relations)
 Recommended approach is to download map data manually and import it into persistent storage in advance. 
 
