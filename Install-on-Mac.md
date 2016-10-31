@@ -1,26 +1,33 @@
-### Install cmake
-Download cmake from https://cmake.org/download/ and choose the Mac version.
+### Install on Mac
+Tested on 10.11.6
 
-### Install boost
-0. I installed homebrew (http://brew.sh) to install boost.
-1. Run the following command for installing boost:
+	# get the repository
+	git clone https://github.com/reinterpretcat/utymap.git
+	cd utymap
 
-`brew install boost `
+	# install the required dependencies (get from http://brew.sh if you don't already have it)
+	brew install cmake boost protobuf
 
-As result boost will be installed at _/usr/local/Cellar/boost/1.62.0_ and this should be your boost home (please note, version can be different).
+	# set up a clean build directory
+	mkdir code/build
+	cd core/build
 
-### Build Core library
-1. Open cmake to generate the project file for Xcode. 
-2. Use Xcode to  open and compile the project sources as dynamic library. 
-3. Change the name to UtyMap.Shared.bundle (default name is libUtyMap.Shared.dylib) 
-4. Copy it to unity/Assets/Plugins folder.
+	# in ./core/build use cmake to generate an .xcodeproj file
+	cmake -G Xcode ..
 
-**Notice** that you should configure the Architecture to Standard Architecture(x386 x86_64) in Xcode.
+	# in ./core/build use xcode's command line to build the dylib
+	xcodebuild -project UtyMap.xcodeproj -target ALL_BUILD -configuration Release
 
-### Build Unity library
-1. Use the Mono to open the Utymap.Unity project 
-2. Compile it and copy all the dlls to the unity/Assets/Plugins folder.
+	# change the libUtyMap.Shared.dylib  to UtyMap.Shared.bundle and more to the project folder
+	cp shared/Release/libUtyMap.Shared.dylib ../../unity/demo/Assets/Plugins/UtyMap.Shared.bundle
 
-Then the demo unity project should work.
+	# switch te the unity/library directory
+	cd ../../unity/library/
 
-**NOTE** Instructions are provided by [realwindz](https://github.com/realwindz)
+	# build with mono's xbuild
+	xbuild /p:Configuration=Release UtyMap.Unity.sln
+
+	# copy all the Uty dll files
+	cp UtyMap.Unity/bin/Release/Uty*.dll ../../unity/demo/Assets/Plugins/
+
+**NOTE** Instructions are provided by [RMKD](https://github.com/RMKD)
