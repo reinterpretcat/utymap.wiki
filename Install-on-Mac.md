@@ -1,4 +1,3 @@
-### Install on Mac
 Tested on 10.11.6
 
 	# get the repository
