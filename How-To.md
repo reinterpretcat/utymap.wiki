@@ -23,6 +23,15 @@ All colors are defined in MapCss files. You can easily tweak any color here by c
 ### Customize POI
 By default, Place of Interest data is rendered as textured cube by demo app except tree. If you want to customize this, check poi builder in demo app. You may replace default implementation with more complex. In future, there are plans to start adding specific builders for specific poi (e.g. builder for cache machine, street lights, etc.). 
 
+### Customize specific buildings
+If you are not satisfied with OSM representation of some specific buildings or any other object, you can use your own 3D model instead or just remove object from scene. To achieve this, you should add specific rule in mapcss:
+
+`element|z16[id=777] {`
+`// your declarations`
+`}`
+
+where _id_ is osm id.
+
 ### Render non-flat terrain using elevation data
 So far, this feature is not exposed explicitly because of the issue with buildings (see #20).
 
