@@ -9,9 +9,9 @@ Unfortunately, not all of attributes are widely used. So, current solution based
 
 ## What is L-System?
 
-By wikipedia definition: "_an **L-system** or **Lindenmayer system** is a parallel **rewriting system** and a type of **formal grammar**. An L-system consists of an alphabet of symbols that can be used to make strings, a collection of **production rules** that expand each symbol into some larger string of symbols, an initial "**axiom**" string from which to begin construction, and a mechanism for translating the generated strings into geometric structures.. The **recursive **nature of the L-system rules leads to **self-similarity** and thereby, **fractal-like** forms are easy to describe with an L-system. Plant models and natural-looking organic forms are easy to define, as by increasing the recursion level the form slowly 'grows' and becomes more complex_"[2]. 
+By wikipedia definition: "_an **L-system** or **Lindenmayer system** is a parallel **rewriting system** and a type of **formal grammar**. An L-system consists of an alphabet of symbols that can be used to make strings, a collection of **production rules** that expand each symbol into some larger string of symbols, an initial "**axiom**" string from which to begin construction, and a mechanism for translating the generated strings into geometric structures.. The **recursive** nature of the L-system rules leads to **self-similarity** and thereby, **fractal-like** forms are easy to describe with an L-system. Plant models and natural-looking organic forms are easy to define, as by increasing the recursion level the form slowly 'grows' and becomes more complex_"[2]. 
 
-Let's look at example of the simplest class of L-systems [3]: imagine string built of two letters _a_ and _b_, which may occur many times in a string. Each letter is associated with a rewriting rule:
+Let's look at example of the simplest class of L-systems [3]. Imagine string built of two letters _a_ and _b_, which may occur many times in a string. Each letter is associated with a rewriting rule:
 ```
 a -> ab
 b -> a
@@ -28,12 +28,14 @@ axiom: b
 ...
 ```
 	
-Final result above is just a string, so how it can be useful for generating plants? The key idea is how the string is interpreted: each symbol corresponds to one specific turtle command, e.g. move, turn, or even jump. With command execution turtle can "draw" something on canvas or just change its position. Let's start from 2D example. At the beginning, turtle has some state which is defined by position (x, y) and angle, called heading, which is interpreted as the direction in which the turtle is facing. Given step size d and the angle increment δ, turtle can respond to commands represented by the following symbols:
+Final result above is just a string, so how it can be useful for generating plants? The key idea is how the string is interpreted: each symbol corresponds to one specific turtle command, e.g. move, turn, or even jump. With command execution turtle can "draw" something on canvas or just change its position. 
+
+Consider a 2D example. At the beginning, turtle has some state which is defined by position (x, y) and angle, called heading, which is interpreted as the direction in which the turtle is facing. Given step size d and the angle increment δ, turtle can respond to commands represented by the following symbols:
 	
-* **F** Move forward a step of length d and draw a line
-* **f** Move forward a step of length d without drawing a line
-* **+** Turn left by angle δ
-* **−** Turn right by angle δ
+* **F** moves forward a step of length d and draw a line
+* **f** moves forward a step of length d without drawing a line
+* **+** turns left by angle δ
+* **−** turns right by angle δ
 
 Image below shows an example how simple string can be interpreted:
 
@@ -51,18 +53,19 @@ Here, initial state of the turtle is defined by axiom and production:
 ## utymap's implementation
 
 utymap implements stochastic context-free l-system which means it supports production rule probabilities but it does not care about rules order. So each rule is treated as it is, without checking what rule is before or after.  Let's look at the simplest lsystem file example:
-
-`generations: 1`
-`angle: 0`
-`scale: 5`
-`axiom: root`
-`root -> ! cylinder @ $ > cone`
+```
+generations: 1
+angle: 0
+scale: 5
+axiom: root
+root -> ! cylinder @ $ > cone
+```
 
 This file models the simplest conifer tree:
 
 ![conifer](https://cloud.githubusercontent.com/assets/1611077/21949038/692a8b16-d9ef-11e6-9ff9-b03e5b052f73.png)
 
-File has one generation for rewriting rules, turn angle is set to zero, line width/length scale factor is set to 5 and axiom is root. "root" word has no specific meaning: it is introduced to make grammar more self-describable and on the first and last rewriting step will be replaced by its production rule with the following string:
+File has one generation for rewriting rules, turn angle is set to zero, line width/length scale factor is set to 5 and axiom is root. "root" word has no specific meaning: it is introduced to make grammar more self-describable and on the first rewriting step will be replaced by its production rule with the following string:
 
 `! cylinder @ $ > cone`
 
@@ -106,7 +109,8 @@ Each symbol is mapped to one specific rule which represents turtle command, e.g.
 * **]** restores turtle state from the stack 
 
 Grammar content is parsed using custom implementation and it is written using awesome boost spirit library which provides the way to define grammar in some kind of adopted _Extended Backus-Naur_ form directly in C++ source code [4]. You can find implementation here [5].
-"_cylinder_" and "_cone_" are special symbols known by specific turtle implementation which treats them as cylinder and cone shapes in low poly style (will be discussed later). In general, turtle is implemented as visitor pattern [6] with predefined set of rules which it can handle
+
+As mentioned above, _cylinder_ and _cone_ are special strings known by specific turtle implementation which treats them as cylinder and cone shapes in low poly style (will be discussed later). In general, turtle is implemented as visitor pattern [6] with predefined set of rules which it can handle:
 
 ```C++
 /// Defines abstract turtle behaviour by utilizing common l-system notation.
@@ -124,7 +128,7 @@ public:
     /// Runs turtle using lsystem provided.
     virtual void run(const LSystem& lsystem);
 ```
-_run _method is responsible for generating rule list using amount of generations, axiom and production rules. Each rule accepts turtle as visitor:
+_run_ method is responsible for generating rule list using amount of generations, axiom and production rules. Each rule accepts turtle as visitor:
 
 ```C++
 for (const auto& rule : rules)
@@ -147,7 +151,7 @@ public:
 };
 ```
 
-Memorize each rule using its string representation, useful for testing:
+StringTurtle memorizes each rule using its string representation which is quite useful for testing parser:
 
 ```C++
 BOOST_AUTO_TEST_CASE(GivenGrammarWithProbabilities_WhenParse_ThenStringTurtleBuildsProperPath)
@@ -168,19 +172,26 @@ BOOST_AUTO_TEST_CASE(GivenGrammarWithProbabilities_WhenParse_ThenStringTurtleBui
 }
 ```
 
-For 3D space, there is _Turtle3d _class which provides the way to manage turtle state. State is represented by position, heading, line width/height/texture.
+For 3D space, there is _Turtle3d_ class which provides the way to manage turtle state. State is represented by position, heading, line width/height/texture.
 
-For building meshes, utymap uses a turtle implemented by LSystemGenerator class. It is quite simple, knows only three primitives so far:
-* **Cylinder **– generates cylinder using current width as radius, length as height
-* **Cone **– generates cone the same way as cylinder
-* **Sphere **– generates _icosphere _using width as x,z radius and length as y radius.
+For building meshes, utymap uses a turtle implemented by _LSystemGenerator_ class. It is quite simple, knows only three primitives (words) so far:
+* **cylinder**  generates cylinder using current width as radius, length as height
+* **cone**  generates cone the same way as cylinder
+* **sphere**  generates _icosphere_ using width as x,z radius and length as y radius.
 	
-So, whenever final string produced by lsystem has one of these words then corresponding primitive is generated based on current turtle state and then  added to the mesh. Having just such simple implementation, we can generate various trees:
+So, whenever final string produced by L-system has one of these words then corresponding primitive is generated based on current turtle state and then added to the mesh. Having just such simple implementation, we can generate various trees:
 
 ![tree1](https://cloud.githubusercontent.com/assets/1611077/21949323/890b9752-d9f1-11e6-8cf7-27b28c5c4f15.png)
 ![tree2](https://cloud.githubusercontent.com/assets/1611077/21949330/9619a7b8-d9f1-11e6-93f9-7498d6c450ca.png)
 
 ..and not only trees:
+
 ![street light](https://cloud.githubusercontent.com/assets/1611077/21949340/acd6d50c-d9f1-11e6-8283-206e0c15271a.png)
 
 
+1. http://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree
+2. https://en.wikipedia.org/wiki/L-system
+3. http://algorithmicbotany.org/papers/abop/abop.pdf (The Algorithmic Beauty of Plants is a book by Przemyslaw Prusinkiewicz and Aristid Lindenmayer)
+4. http://boost.org/libs/spirit
+5. https://github.com/reinterpretcat/utymap/blob/master/core/src/lsys/LSystemParser.cpp
+6. https://en.wikipedia.org/wiki/Visitor_pattern
