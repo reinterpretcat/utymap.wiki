@@ -71,7 +71,7 @@ File has one generation for rewriting rules, turn angle is set to zero, line wid
 
 **Note**: default width and length is set to 1 meter in mapcss for convenience. 
 
-Let's look close at this string and it's content. Words with one symbols are specific rules defined in the following symbol table:
+Let's look close at this string and its content. Words with one symbol are parsed as specific rules defined in the following symbol table:
 ```C++
 struct RuleTable : qi::symbols<char, LSystem::RuleType>
 {
@@ -100,6 +100,7 @@ struct RuleTable : qi::symbols<char, LSystem::RuleType>
 ```
 
 Each symbol is mapped to one specific rule which represents turtle command, e.g. move, turn left. Most of them are related to turtle orientation in 3D space, but some are special:
+
 * **$** scales line width up by factor "scale"
 * **!** scales line width downby factor "scale"
 * **>** scales line length up by factor "scale"
