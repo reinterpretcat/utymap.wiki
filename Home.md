@@ -15,8 +15,10 @@ Download source code and archive with binaries from [the latest release](https:/
 Core library has some dependencies. The following versions are used in development environment:
 * <b>CMake 3.1 or higher.  </b> Some specific flags (CMAKE_CXX_STANDARD, POSITION_INDEPENDENT_CODE) are used. 
 * <b>Boost 1.55 or higher. </b> Boost is used only for parsing mapcss, xml deserialization and unit testing.
-* <b>Protobuf library and compiler 2.6.1 or other compatible. </b> Protobuf is used for parsing osm pbf files.
-* <b>zlib 1.2.8 or other compatible. </b> Used for osm pbf files decompression.
+* <b>[Optional] Protobuf library and compiler 2.6.1 or other compatible. </b> Protobuf is used for parsing osm pbf files.
+* <b>[Optional] zlib 1.2.8 or other compatible. </b> Used for osm pbf files decompression.
+
+**NOTE** Protobuf and zlib are required for importing map data from osm pbf format. If you don't need this feature, you can skip these dependencies by switching corresponding feature off in _core/CMakeLists.txt_
 
 UtyMap.Unity has <b>dependency</b> on Unity3D specific dlls which can lead to some compiler errors if you have different Unity3D version. In this case, replace _UnityEditor.dll_ and _UnityEngine.dll_ in /unity/library/packages with appropriate versions of these dlls.
 
@@ -24,4 +26,4 @@ OS specific instructions can be found here:
 * [Linux](https://github.com/reinterpretcat/utymap/wiki/Install-on-Linux)
 * [Windows](https://github.com/reinterpretcat/utymap/wiki/Install-on-Windows)
 * [Android](https://github.com/reinterpretcat/utymap/wiki/Install-on-Android)
-* [Mac] (https://github.com/reinterpretcat/utymap/wiki/Install-on-Mac)
+* [Mac](https://github.com/reinterpretcat/utymap/wiki/Install-on-Mac)
