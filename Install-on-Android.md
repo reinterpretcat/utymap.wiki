@@ -15,6 +15,7 @@ set (Boost_INCLUDE_DIR ${BOOST_ROOT})
 4. Once library is built, copy it from _android/app/build/intermediates/cmake/debug/obj/armeabi-v7a_ to _Assets/Plugins/Android/libs/armeabi-v7a_. 
 5. Compile UtyMap.Unity if needed using mono or .net framework and copy output library to _Assets/Plugins_
 6. Import Unity3d project from demo _folder_ using Unity Editor. 
+7. Replace TouchScript plugin with the version built for Android platform (you can use dll from the latest release)
 
 
 * **NOTE** Reconfigure unity specific settings if needed (Player Settings -> Configuration; Write Access = SDCard, Device Filter = ARMv7)
