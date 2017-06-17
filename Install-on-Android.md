@@ -14,6 +14,7 @@ set (Boost_INCLUDE_DIR ${BOOST_ROOT})
 
 4. Once library is built, copy it from _android/app/build/intermediates/cmake/debug/obj/armeabi-v7a_ to _Assets/Plugins/Android/libs/armeabi-v7a_. 
 5. Compile UtyMap.Unity if needed using mono or .net framework and copy output library to _Assets/Plugins_
+6. Import Unity3d project from demo _folder _using Unity Editor. 
 
 * **NOTE** Reconfigure unity specific settings if needed (Player Settings -> Configuration; Write Access = SDCard, Device Filter = ARMv7)
 * **NOTE** Do not forget to remove unused files in _StreamingAssets_ folder as they are embedded to apk.
