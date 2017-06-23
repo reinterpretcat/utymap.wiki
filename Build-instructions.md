@@ -23,7 +23,7 @@ Core library is written on C++11 and has some dependencies. The following versio
 UtyMap.Unity is written on  C# and has <b>dependency</b> on Unity3D specific dlls which can lead to some compiler errors if you have different Unity3D version. In this case, replace _UnityEditor.dll_ and _UnityEngine.dll_ in /unity/library/packages with appropriate versions of these dlls from your distribution.
 
 OS specific instructions can be found here:
-* [Linux](Build-on-Linux.md)
-* [Windows](Build-on-Windows.md)
-* [Android](Build-on-Android.md)
-* [Mac](Build-on-Mac.md)
+* [Linux](Build-on-Linux)
+* [Windows](Build-on-Windows)
+* [Android](Build-on-Android)
+* [Mac](Build-on-Mac)
