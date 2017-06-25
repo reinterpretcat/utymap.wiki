@@ -18,7 +18,7 @@ Core library is written on C++11 and has some dependencies. The following versio
 * ***[Optional]*** **Protobuf library and compiler 2.6.1 or other compatible.** Protobuf is used for parsing osm pbf files. Has to be compiled for target platform.
 * ***[Optional]*** **zlib 1.2.8 or other compatible.** Used for osm pbf files decompression. Has to be compiled for target platform.
 
-**NOTE** Protobuf and zlib are required for importing map data from osm pbf format. If you don't need this feature, you can skip these dependencies by switching corresponding feature off in _core/CMakeLists.txt_
+**NOTE** Protobuf and zlib are required for importing map data from osm pbf format. If you don't need it, you can skip these dependencies by switching corresponding feature off in _core/CMakeLists.txt_
 
 UtyMap.Unity is written on  C# and has <b>dependency</b> on Unity3D specific dlls which can lead to some compiler errors if you have different Unity3D version. In this case, replace _UnityEditor.dll_ and _UnityEngine.dll_ in /unity/library/packages with appropriate versions of these dlls from your distribution.
 
