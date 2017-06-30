@@ -13,11 +13,14 @@ Based on their location, all elements are grouped inside one or more **quadkey**
 UtyMap can load data from the following formats:
 * osm pbf
 * osm xml
+* geojson
 * shape
 
 During loading, data is converted into internal format which supports simple geo spatial requests. There are two types of data storage:
 * **in-memory** - stores all data in memory and all changes are discarded after application is unloaded. This type is useful for storing all changes applied to map data temporary (e.g. adding or removing new buildings).
 * **persistent** - stores data on disc in UtyMap's own format. This type is used for importing large regions once as import operation may take a lot of time and consumes RAM. Hint: you can import region on one device and copy to another.
+
+Version 2.1. adds mesh caching mechanism which stores generated terrain meshes on disk to avoid expensive calculations for unchanged data. It is enabled by default and can be disabled if needed.
 
 ### Data processing
 [MapCss](http://wiki.openstreetmap.org/wiki/MapCSS/0.2) is used for specifying which elements should be rendered, when and how. Please note, UtyMap does not follow current OSM's MapCss format in all details. Instead, it adapts the format by introducing new declarations, e.g.:
@@ -28,15 +31,10 @@ During loading, data is converted into internal format which supports simple geo
 When UtyMap processes element, it goes through all MapCss rules in the order they are defined (similar to CSS). So, definition order is important as the same declarations are overridden. Then, it looks for builder declaration and invokes corresponding builder. 
 
 ### Terrain mesh
-One of the most interesting (and complex) builders is **TerraBuilder**. It is responsible for building terrain mesh and has concept of layers: group of elements which are processed together and do not overlap with others. For example, roads and water are two separate layers where roads are always clipped by water polygon. This is achieved by introducing layer priority declaration: 
-
-`
-    layer-priority: water,drive,pedestrian;
-`
-
+One of the most interesting (and complex) builders is **TerraBuilder**. It is responsible for building terrain mesh and has concept of layers: group of elements which are processed together and do not overlap with others. For example, roads and water are two separate layers where roads are always clipped by water polygon. This is achieved by adding _sort-order_ key.
 By default, all terrain objects like roads, parks, etc. are part of one terrain mesh. However, you can render each object as separate mesh if you specify **mesh-name** declaration. This might be useful if you want to interact with given region using specific logic (e.g. add collider for road mesh to simplify car AI logic). 
 
 Terrain is always rendered as square and element's bounds will be clipped if they are outside quadkey bounding box. To avoid storing extra points, there is specific **clip** declaration available. If it specified, element geometry will be clipped during data import procedure.
 
-By default, terrain builder uses flat elevation provider which always returns the same height for the all geocoordinates. Additionally, there is SRTM elevation provider available which can read elevation data from SRTM files. It is not enabled by default due to the issue with buildings (see #20). 
+By default, most of the scenes use flat elevation provider which always returns the same height for the all geocoordinates. Additionally, there are Grid and SRTM elevation providers available which can read elevation data from simple textual format and SRTM files.
  
