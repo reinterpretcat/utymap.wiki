@@ -12,7 +12,7 @@ Native library has no dependency on Unity3D. You can use it inside other game en
 
 ###  Load map data for your region
 
-UtyMap demo app supports dynamic map data loading and it is used by default if there is no map data. Please note:
+Just check _Import_ scene. Also utymap supports dynamic map data loading and it is used by default if there is no map data. Please note:
 * it requires internet connection
 * it loads data from OpenStreetMap or Mapzen  based on level of details
 
@@ -22,7 +22,7 @@ All colors are defined in MapCss files. You can easily tweak any color here by c
 
 ### Customize POI
 
-By default, Place of Interest data is rendered as textured cube by demo app except tree. If you want to customize this, check poi builder in demo app. You may replace default implementation with more complex. In future, there are plans to start adding specific builders for specific poi (e.g. builder for cache machine, street lights, etc.). 
+By default, only few POI are visualized: tree, barrier, lamps. _Customization_ scene shows how to do it if you need more by rendering textured cube. Also you can change any of these cubes to your specific implementation, e.g. render cache machines or traffic lights.
 
 ### Customize specific buildings
 
@@ -32,19 +32,19 @@ If you are not satisfied with OSM representation of some specific buildings or a
 `// your declarations`
 `}`
 
-where _id_ is osm id.
+where _id_ is osm id. _Customization_ scene provides an example which uses custom prefab instead of POI.
 
 ### Render non-flat terrain using elevation data
 
-You need to use Grid (recommended) or SRTM elevation provider. Check Elevation scene for working example.
+You need to use Grid (recommended) or SRTM elevation provider. Check _Elevation_ scene for working example.
 
 ### I want to change zoom level dynamically from Globe to Ground level
 
-Check Map scene. It provides some ideas how it can be implemented.
+Check _Map_ scene. It provides some ideas how it can be implemented.
 
 ### My app is crashing all the time at specific location
 
-This can be an issue inside core library related to polygon geometry processing, mapcss rules problems or something else. In such case, you can report exact location in glitter chat.
+This can be an issue inside core library related to polygon geometry processing, mapcss rules problems or something else. In such case, you can report exact location in glitter chat. 
 
 ###  Get support
 
