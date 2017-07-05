@@ -2,19 +2,21 @@
 The simplest way is to explore demo app. It consists of the following parts:
 * platform depended native library (**UtyMap.Shared**). You need to compile it for each platform.
 * unity specific managed library (**UtyMap.Unity**). You may need to rebuild it with different platform specific compilation symbols if you plan to use it outside UnityEditor.
-* Some additional libraries used by UtyMap.Unity (UtyRx, UtyDepend). Just copy them to Plugin directory.
+* Some additional libraries used by UtyMap.Unity (UtyRx, UtyDepend). Just copy them to _Plugin_ directory.
 * Demo app which demonstrates the simplest use cases. 
 
-Platform specific instruction can be found on "Build on .." pages.
+Platform specific instruction can be found on __"Build on .."__ pages.
 
 ### Build your app without Unity3D
 Native library has no dependency on Unity3D. You can use it inside other game engine or app framework. 
 
 ###  Load map data for your region
 
-Just check _Import_ scene. Also utymap supports dynamic map data loading and it is used by default if there is no map data. Please note:
+utymap supports dynamic map data loading and it is used by default if there is no map data. Please note:
 * it requires internet connection
 * it loads data from OpenStreetMap or Mapzen  based on level of details
+
+If you want to import map data from file, check __Import__ scene.
 
 ### Change default colors
 
@@ -22,7 +24,7 @@ All colors are defined in MapCss files. You can easily tweak any color here by c
 
 ### Customize POI
 
-By default, only few POI are visualized: tree, barrier, lamps. _Customization_ scene shows how to do it if you need more by rendering textured cube. Also you can change any of these cubes to your specific implementation, e.g. render cache machines or traffic lights.
+By default, only few POI are visualized: tree, barrier, lamps. __Customization__ scene shows how to do it if you need more by rendering textured cube. Also you can change any of these cubes to your specific implementation, e.g. render cache machines or traffic lights.
 
 ### Customize specific buildings
 
@@ -32,15 +34,15 @@ If you are not satisfied with OSM representation of some specific buildings or a
 `// your declarations`
 `}`
 
-where _id_ is osm id. _Customization_ scene provides an example which uses custom prefab instead of POI.
+where _id_ is osm id. __Customization__ scene provides an example which uses custom prefab instead of POI.
 
 ### Render non-flat terrain using elevation data
 
-You need to use Grid (recommended) or SRTM elevation provider. Check _Elevation_ scene for working example.
+You need to use Grid (recommended) or SRTM elevation provider. Check __Elevation__ scene for working example.
 
 ### I want to change zoom level dynamically from Globe to Ground level
 
-Check _Map_ scene. It provides some ideas how it can be implemented.
+Check __Map__ scene. It provides some ideas how it can be implemented.
 
 ### My app is crashing all the time at specific location
 
