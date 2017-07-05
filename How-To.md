@@ -5,7 +5,7 @@ The simplest way is to explore demo app. It consists of the following parts:
 * Some additional libraries used by UtyMap.Unity (UtyRx, UtyDepend). Just copy them to Plugin directory.
 * Demo app which demonstrates the simplest use cases. 
 
-Platform specific instruction can be found on "Install on .." pages.
+Platform specific instruction can be found on "Build on .." pages.
 
 ### Build your app without Unity3D
 Native library has no dependency on Unity3D. You can use it inside other game engine or app framework. 
