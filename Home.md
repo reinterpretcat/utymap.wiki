@@ -1,8 +1,9 @@
-## Build
-Build instruction can be found [here](https://github.com/reinterpretcat/utymap/wiki/Build-instructions).
+Documentation is located inside docs folder and covers the following topics:
 
-## Documentation
-Some information about implementation can be found on [Documentation page](https://github.com/reinterpretcat/utymap/wiki/Docs).
-
-## How to
-Some answers to expected questions can be found on [How To page](https://github.com/reinterpretcat/utymap/wiki/How-To).
+- [Build instructions](https://github.com/reinterpretcat/utymap/tree/master/docs/build.md)
+- [Understanding data model](https://github.com/reinterpretcat/utymap/tree/master/docs/data.md)
+- [Understanding mapcss](https://github.com/reinterpretcat/utymap/tree/master/docs/mapcss.md)
+- [Terrain generator](https://github.com/reinterpretcat/utymap/tree/master/docs/terrain.md)
+- [Using textures](https://github.com/reinterpretcat/utymap/tree/master/docs/texture.md)
+- [Tree generation via L System](https://github.com/reinterpretcat/utymap/tree/master/docs/lsystem.md)
+- [How to..](https://github.com/reinterpretcat/utymap/tree/master/docs/howto.md)
